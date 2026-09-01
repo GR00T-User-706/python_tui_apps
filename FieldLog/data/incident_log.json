@@ -1,0 +1,46 @@
+{
+    "metadata": {
+        "application": "FieldLog",
+        "version": "1.0.0",
+        "created": "2026-09-01T07:15:41.457328",
+        "last_modified": "2026-09-01T07:19:34.690789"
+    },
+    "counters": {
+        "incident": 1,
+        "person": 0,
+        "vehicle": 0,
+        "evidence": 0
+    },
+    "incidents": [
+        {
+            "id": "INC-0001",
+            "date": "2026-08-31",
+            "time": "18:00",
+            "location": {
+                "general": "eden praire menards",
+                "specific": "in camping accesories isle"
+            },
+            "direct_observations": [
+                "male entered isle.his phone was in his hand. he was not looking at the screen as his arm was down at his side.the camera appeared to be facing me."
+            ],
+            "unknowns": [
+                "what he was doing with his phone"
+            ],
+            "interpretations_hypotheses": [
+                "it would apear to me that he was recording me"
+            ],
+            "observation_confidence": "High",
+            "witnesses": [
+                "none"
+            ],
+            "linked_people": [],
+            "linked_vehicles": [],
+            "linked_evidence": [],
+            "created": "2026-09-01T07:19:34.690693",
+            "last_modified": "2026-09-01T07:19:34.690756"
+        }
+    ],
+    "people": [],
+    "vehicles": [],
+    "evidence": []
+}

@@ -1,0 +1,18 @@
+{
+    "metadata": {
+        "application": "FieldLog",
+        "version": "1.0.0",
+        "created": "2026-09-01T07:15:41.457328",
+        "last_modified": "2026-09-01T07:15:41.457369"
+    },
+    "counters": {
+        "incident": 0,
+        "person": 0,
+        "vehicle": 0,
+        "evidence": 0
+    },
+    "incidents": [],
+    "people": [],
+    "vehicles": [],
+    "evidence": []
+}
