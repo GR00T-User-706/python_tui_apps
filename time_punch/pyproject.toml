@@ -13,7 +13,7 @@ dependencies = [
 
 [project.scripts]
 time-punch = "time_punch.interfaces.cli.app:main"
-time-punch-tui = "time_punch.interfaces.tui.app:TimePunchTUI.run"
+time-punch-tui = "time_punch.interfaces.tui.app:main"
 
 [tool.setuptools.packages.find]
 include = ["time_punch*"]

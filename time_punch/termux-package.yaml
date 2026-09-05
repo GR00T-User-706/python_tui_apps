@@ -1,0 +1,104 @@
+control:
+  Package: time-punch
+  Version: 0.1.0
+  Architecture: all
+  Maintainer: GR00T-User-706
+  Depends: python
+  Description: |-
+    Time Punch time tracking application
+     Modular Python time punch application with Textual TUI and CLI.
+     Requires Textual 8.x in the target Python environment.
+
+installation_prefix: /data/data/com.termux/files/usr
+
+data_files:
+  bin/time-punch:
+    source: packaging/time-punch
+    perm: "755"
+
+  lib/python3.14/site-packages/time_punch/__init__.py:
+    source: time_punch/__init__.py
+
+  lib/python3.14/site-packages/time_punch/__main__.py:
+    source: time_punch/__main__.py
+
+  lib/python3.14/site-packages/time_punch/config/__init__.py:
+    source: time_punch/config/__init__.py
+
+  lib/python3.14/site-packages/time_punch/config/settings.py:
+    source: time_punch/config/settings.py
+
+  lib/python3.14/site-packages/time_punch/core/__init__.py:
+    source: time_punch/core/__init__.py
+
+  lib/python3.14/site-packages/time_punch/core/auth.py:
+    source: time_punch/core/auth.py
+
+  lib/python3.14/site-packages/time_punch/core/authorization.py:
+    source: time_punch/core/authorization.py
+
+  lib/python3.14/site-packages/time_punch/core/database.py:
+    source: time_punch/core/database.py
+
+  lib/python3.14/site-packages/time_punch/core/exceptions.py:
+    source: time_punch/core/exceptions.py
+
+  lib/python3.14/site-packages/time_punch/core/validation.py:
+    source: time_punch/core/validation.py
+
+  lib/python3.14/site-packages/time_punch/interfaces/__init__.py:
+    source: time_punch/interfaces/__init__.py
+
+  lib/python3.14/site-packages/time_punch/interfaces/cli/__init__.py:
+    source: time_punch/interfaces/cli/__init__.py
+
+  lib/python3.14/site-packages/time_punch/interfaces/cli/app.py:
+    source: time_punch/interfaces/cli/app.py
+
+  lib/python3.14/site-packages/time_punch/interfaces/gui/__init__.py:
+    source: time_punch/interfaces/gui/__init__.py
+
+  lib/python3.14/site-packages/time_punch/interfaces/gui/app.py:
+    source: time_punch/interfaces/gui/app.py
+
+  lib/python3.14/site-packages/time_punch/interfaces/tui/__init__.py:
+    source: time_punch/interfaces/tui/__init__.py
+
+  lib/python3.14/site-packages/time_punch/interfaces/tui/app.py:
+    source: time_punch/interfaces/tui/app.py
+
+  lib/python3.14/site-packages/time_punch/models/__init__.py:
+    source: time_punch/models/__init__.py
+
+  lib/python3.14/site-packages/time_punch/models/employee.py:
+    source: time_punch/models/employee.py
+
+  lib/python3.14/site-packages/time_punch/models/punch.py:
+    source: time_punch/models/punch.py
+
+  lib/python3.14/site-packages/time_punch/models/user.py:
+    source: time_punch/models/user.py
+
+  lib/python3.14/site-packages/time_punch/services/__init__.py:
+    source: time_punch/services/__init__.py
+
+  lib/python3.14/site-packages/time_punch/services/app_service.py:
+    source: time_punch/services/app_service.py
+
+  lib/python3.14/site-packages/time_punch/services/auth_service.py:
+    source: time_punch/services/auth_service.py
+
+  lib/python3.14/site-packages/time_punch/services/employee_service.py:
+    source: time_punch/services/employee_service.py
+
+  lib/python3.14/site-packages/time_punch/services/punch_service.py:
+    source: time_punch/services/punch_service.py
+
+  lib/python3.14/site-packages/time_punch/storage/__init__.py:
+    source: time_punch/storage/__init__.py
+
+  lib/python3.14/site-packages/time_punch/storage/repositories.py:
+    source: time_punch/storage/repositories.py
+
+  lib/python3.14/site-packages/time_punch/storage/sqlite.py:
+    source: time_punch/storage/sqlite.py

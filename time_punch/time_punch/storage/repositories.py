@@ -1,17 +1,24 @@
 from datetime import datetime, timezone
 from typing import Optional
 
+from ..core.authorization import Role
+from ..core.validation import validate_employee_number, validate_name
 from ..models.employee import Employee
 from ..models.punch import Punch, PunchStatus, PunchType
+from ..models.user import User
+
 
 def _datetime(value: str) -> datetime:
     return datetime.fromisoformat(value)
+
 
 class EmployeeRepository:
     def __init__(self, database):
         self.database = database
 
     def create(self, employee_number: str, name: str) -> Employee:
+        employee_number = validate_employee_number(employee_number)
+        name = validate_name(name)
         now = datetime.now(timezone.utc).isoformat()
         with self.database.connect() as connection:
             cursor = connection.execute(
@@ -68,6 +75,7 @@ class EmployeeRepository:
             created_at=_datetime(row["created_at"]),
         )
 
+
 class PunchRepository:
     def __init__(self, database):
         self.database = database
@@ -103,7 +111,7 @@ class PunchRepository:
             ).fetchone()
         return self._row(row) if row else None
 
-    def history(self, employee_id: int, start=None, end=None) -> list[Punch]:
+    def history(self, employee_id: int, start=None, end=None, limit=None) -> list[Punch]:
         query = """SELECT * FROM punches
                    WHERE employee_id = ? AND status = 'ACTIVE'"""
         params = [employee_id]
@@ -114,6 +122,9 @@ class PunchRepository:
             query += " AND timestamp < ?"
             params.append(end.astimezone(timezone.utc).isoformat())
         query += " ORDER BY timestamp, id"
+        if limit is not None:
+            query += " LIMIT ?"
+            params.append(limit)
         with self.database.connect() as connection:
             rows = connection.execute(query, params).fetchall()
         return [self._row(row) for row in rows]
@@ -150,4 +161,72 @@ class PunchRepository:
             created_at=_datetime(row["created_at"]),
             modified_at=_datetime(row["modified_at"]),
             status=PunchStatus(row["status"]),
+        )
+
+
+class UserRepository:
+    def __init__(self, database):
+        self.database = database
+
+    def count(self) -> int:
+        with self.database.connect() as connection:
+            row = connection.execute("SELECT COUNT(*) AS count FROM users").fetchone()
+        return int(row["count"])
+
+    def create(self, username, password_hash, role: Role, employee_id=None) -> User:
+        username = username.strip()
+        if not username:
+            raise ValueError("Username cannot be empty.")
+        now = datetime.now(timezone.utc).isoformat()
+        with self.database.connect() as connection:
+            cursor = connection.execute(
+                """INSERT INTO users
+                   (username, password_hash, role, employee_id, created_at)
+                   VALUES (?, ?, ?, ?, ?)""",
+                (username, password_hash, role.value, employee_id, now),
+            )
+            row = connection.execute(
+                "SELECT * FROM users WHERE id = ?", (cursor.lastrowid,)
+            ).fetchone()
+        return self._row(row)
+
+    def get_by_username(self, username: str) -> Optional[User]:
+        with self.database.connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM users WHERE username = ?", (username,)
+            ).fetchone()
+        return self._row(row) if row else None
+
+    def get(self, user_id: int) -> Optional[User]:
+        with self.database.connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM users WHERE id = ?", (user_id,)
+            ).fetchone()
+        return self._row(row) if row else None
+
+    def list(self) -> list[User]:
+        with self.database.connect() as connection:
+            rows = connection.execute("SELECT * FROM users ORDER BY username").fetchall()
+        return [self._row(row) for row in rows]
+
+    def set_active(self, user_id: int, active: bool) -> User:
+        with self.database.connect() as connection:
+            connection.execute(
+                "UPDATE users SET active = ? WHERE id = ?",
+                (int(active), user_id),
+            )
+        user = self.get(user_id)
+        if user is None:
+            raise ValueError("User not found.")
+        return user
+
+    @staticmethod
+    def _row(row) -> User:
+        return User(
+            id=row["id"],
+            username=row["username"],
+            password_hash=row["password_hash"],
+            role=Role(row["role"]),
+            employee_id=row["employee_id"],
+            active=bool(row["active"]),
         )

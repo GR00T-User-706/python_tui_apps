@@ -28,7 +28,22 @@ ON punches(employee_id, timestamp);
 
 CREATE INDEX IF NOT EXISTS idx_punches_employee_status
 ON punches(employee_id, status);
+
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK (role IN ('employee', 'manager', 'administrator')),
+    employee_id INTEGER,
+    active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0, 1)),
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (employee_id) REFERENCES employees(id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_users_employee
+ON users(employee_id);
 """
+
 
 class SQLiteDatabase:
     def __init__(self, path: Path):
