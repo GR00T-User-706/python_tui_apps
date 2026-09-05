@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "time-punch"
+version = "0.1.0"
+description = "Portable modular time punch foundation"
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=0.50,<7"
+]
+
+[project.scripts]
+time-punch = "time_punch.interfaces.cli.app:main"
+time-punch-tui = "time_punch.interfaces.tui.app:TimePunchTUI.run"
+
+[tool.setuptools.packages.find]
+include = ["time_punch*"]
