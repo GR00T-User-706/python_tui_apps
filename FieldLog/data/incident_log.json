@@ -3,12 +3,12 @@
         "application": "FieldLog",
         "version": "1.0.0",
         "created": "2026-09-01T07:15:41.457328",
-        "last_modified": "2026-09-07T03:58:09.466989"
+        "last_modified": "2026-09-08T22:16:36.507740"
     },
     "counters": {
-        "incident": 2,
+        "incident": 3,
         "person": 2,
-        "vehicle": 1,
+        "vehicle": 3,
         "evidence": 0
     },
     "incidents": [
@@ -66,6 +66,33 @@
             "linked_evidence": [],
             "created": "2026-09-06T18:13:51.227271",
             "last_modified": "2026-09-06T18:13:51.227301"
+        },
+        {
+            "id": "INC-0003",
+            "date": "2026-09-08",
+            "time": "14:28",
+            "location": {
+                "general": "prairie East Park Eden prairie Minnesota",
+                "specific": "center intersection where Miller trucks park for mowing"
+            },
+            "direct_observations": [
+                "it was observed that a gray light pickup truck came to the intersection appeared to slow down drove through the intersection slowly and then continued on"
+            ],
+            "unknowns": [
+                "the driver of the vehicle was unidentifiable the vehicle make and model is unidentifiable the vehicle license plates was unidentified"
+            ],
+            "interpretations_hypotheses": [
+                "I do have the inclination to believe that this might be the same gray light pickup truck that I have noticed multiple times in many unrelated locations I have yet to grab the license plate number and I only have one documented incident including this vehicle where I did see the driver"
+            ],
+            "observation_confidence": "High",
+            "witnesses": [
+                "potentially any of the crew members that I work with"
+            ],
+            "linked_people": [],
+            "linked_vehicles": [],
+            "linked_evidence": [],
+            "created": "2026-09-08T18:50:42.173164",
+            "last_modified": "2026-09-08T18:50:42.173271"
         }
     ],
     "people": [
@@ -125,6 +152,44 @@
             "possible_match_notes": [],
             "related_incidents": [],
             "created": "2026-09-06T18:16:39.587916"
+        },
+        {
+            "id": "VEH-0002",
+            "description": {
+                "make": "unknown",
+                "model": "unknown",
+                "color": "grey/silver",
+                "approximate_year": "2001-2009",
+                "body_type": "light pickup truck",
+                "license_plate_state": "unknown",
+                "partial_license_plate": "unkown",
+                "damage_modifications": "unknown",
+                "stickers_decals": "unkniwn",
+                "other_features": "unkmown"
+            },
+            "confirmed_identity": false,
+            "possible_match_notes": [],
+            "related_incidents": [],
+            "created": "2026-09-08T18:52:28.026185"
+        },
+        {
+            "id": "VEH-0003",
+            "description": {
+                "make": "unknown",
+                "model": "unknown",
+                "color": "grey/silver",
+                "approximate_year": "2001-2009",
+                "body_type": "light pickup truck",
+                "license_plate_state": "unknown",
+                "partial_license_plate": "unkown",
+                "damage_modifications": "unknown",
+                "stickers_decals": "unknown",
+                "other_features": "unkmown"
+            },
+            "confirmed_identity": false,
+            "possible_match_notes": [],
+            "related_incidents": [],
+            "created": "2026-09-08T18:52:41.990383"
         }
     ],
     "evidence": []
