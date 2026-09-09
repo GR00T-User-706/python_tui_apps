@@ -1,2 +1,4 @@
 */*/*.db
 FieldLog/data/backups/*
+__pycache__/
+
