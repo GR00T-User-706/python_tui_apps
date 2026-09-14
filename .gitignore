@@ -1,4 +1,6 @@
 */*/*.db
 FieldLog/data/backups/*
-__pycache__/
+**__pycache__**
 
+zip.archives/*
+python_tui_apps/work_pay_tracker/data/
