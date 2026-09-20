@@ -11,7 +11,7 @@ from backend.service import ExpenseTrackerService
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Personal income and expense tracker")
+    parser = argparse.ArgumentParser(prog="et cli", description="Expense Tracker")
     sub = parser.add_subparsers(dest="command")
 
     add = sub.add_parser("add", help="add a transaction")
