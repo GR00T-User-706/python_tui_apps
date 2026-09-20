@@ -2,7 +2,7 @@
 """Expense Tracker compatibility entry point.
 
 No arguments launches the existing Textual interface.
-Subcommands: cli, tui, gui.
+Subcommands: cli, tui, gui. Use --help to show command help.
 """
 
 from __future__ import annotations
@@ -15,8 +15,31 @@ if str(APP_ROOT) not in sys.path:
     sys.path.insert(0, str(APP_ROOT))
 
 
+def print_help() -> None:
+    print("Expense Tracker")
+    print()
+    print("Usage:")
+    print("  et                    Launch the Textual TUI")
+    print("  et tui                Launch the Textual TUI")
+    print("  et gui                Launch the Termux:GUI interface")
+    print("  et cli [COMMAND]      Run the CLI")
+    print("  et --help             Show this help")
+    print()
+    print("CLI commands:")
+    print("  et cli add ...")
+    print("  et cli list")
+    print("  et cli summary")
+    print("  et cli delete ID")
+    print("  et cli --help")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+
+    if args and args[0] in {"-h", "--help"}:
+        print_help()
+        return 0
+
     interface = args.pop(0).lower() if args and args[0].lower() in {"cli", "tui", "gui"} else "tui"
 
     if interface == "cli":
