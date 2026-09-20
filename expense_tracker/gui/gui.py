@@ -25,53 +25,43 @@ def main() -> int:
         with tg.Connection() as connection:
             activity = tg.Activity(connection)
 
-            # Termux:GUI is event-driven. The exact widget API is kept in
-            # this adapter so the backend remains independent of Android.
-            #
-            # The adapter intentionally starts with a minimal native activity
-            # and the transaction workflow will be expanded here without
-            # coupling database code to Termux:GUI.
-            #
-            # If the installed binding exposes the widget API, we use it.
-            # Otherwise the adapter reports the missing capability clearly.
+            # Termux:GUI builds the view hierarchy by assigning parent views
+            # when each child is created. The first view without a parent
+            # becomes the Activity's root view.
+            root = tg.LinearLayout(activity, vertical=True)
 
-            if not hasattr(tg, "Button") or not hasattr(tg, "TextView"):
-                print(
-                    "Installed Termux:GUI bindings do not expose the required widget API.",
-                    file=sys.stderr,
+            title = tg.TextView(activity, "Expense Tracker", root)
+            title.settextsize(24)
+            title.setlinearlayoutparams(0)
+            title.setheight(tg.View.WRAP_CONTENT)
+            title.setmargin(16)
+
+            summary_view = tg.TextView(activity, "", root)
+            summary_view.setlinearlayoutparams(0)
+            summary_view.setheight(tg.View.WRAP_CONTENT)
+            summary_view.setmargin(16)
+
+            add_button = tg.Button(activity, "Refresh Summary", root)
+            add_button.setlinearlayoutparams(0)
+            add_button.setheight(tg.View.WRAP_CONTENT)
+            add_button.sendclickevent(True)
+
+            def update_summary() -> None:
+                summary = service.summary()
+                summary_view.settext(
+                    f"Balance: {service.format_cents(summary.balance_cents)}\\n"
+                    f"Income: {service.format_cents(summary.income_cents)}\\n"
+                    f"Expenses: {service.format_cents(summary.expense_cents)}"
                 )
-                return 2
 
-            root = tg.LinearLayout(activity, orientation="vertical")
-            title = tg.TextView(activity, text="Expense Tracker")
-            root.add_view(title)
-
-            summary = service.summary()
-            summary_text = (
-                f"Balance: {service.format_cents(summary.balance_cents)}\n"
-                f"Income: {service.format_cents(summary.income_cents)}\n"
-                f"Expenses: {service.format_cents(summary.expense_cents)}"
-            )
-            summary_view = tg.TextView(activity, text=summary_text)
-            root.add_view(summary_view)
-
-            add_button = tg.Button(activity, text="Add Transaction")
-            root.add_view(add_button)
-
-            activity.set_content_view(root)
+            update_summary()
 
             for event in connection.events():
-                if event.type == tg.EventType.Destroy:
+                if event.type == tg.Event.destroy:
                     break
 
-                if event.type == tg.EventType.Click:
-                    if getattr(event, "view_id", None) == getattr(add_button, "id", None):
-                        updated = service.summary()
-                        summary_view.text = (
-                            f"Balance: {service.format_cents(updated.balance_cents)}\n"
-                            f"Income: {service.format_cents(updated.income_cents)}\n"
-                            f"Expenses: {service.format_cents(updated.expense_cents)}"
-                        )
+                if event.type == tg.Event.click and event.value["id"] == add_button:
+                    update_summary()
 
     finally:
         service.close()
