@@ -1,8 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/python
 """Expense Tracker compatibility entry point.
 
-No arguments launches the existing Textual interface.
-Subcommands: cli, tui, gui, widget. Use --help to show command help.
+No arguments launches the Textual interface.
+Subcommands: cli, tui, gui, widget.
 """
 
 from __future__ import annotations
@@ -41,7 +41,11 @@ def main(argv: list[str] | None = None) -> int:
         print_help()
         return 0
 
-    interface = args.pop(0).lower() if args and args[0].lower() in {"cli", "tui", "gui"} else "tui"
+    interface = (
+        args.pop(0).lower()
+        if args and args[0].lower() in {"cli", "tui", "gui", "widget"}
+        else "tui"
+    )
 
     if interface == "cli":
         from cli.cli import main as cli_main
@@ -49,10 +53,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if interface == "gui":
         from gui.gui import main as gui_main
-        return gui_main()
+        return gui_main(args)
+
+    if interface == "widget":
+        if not args:
+            print("Usage: et widget WIDGET_ID", file=sys.stderr)
+            return 2
+        if len(args) != 1:
+            print("Usage: et widget WIDGET_ID", file=sys.stderr)
+            return 2
+        from gui.gui import main as gui_main
+        return gui_main(["--widget-id", args[0]])
 
     from tui.tui import main as tui_main
-    return tui_main()
+    return tui_main(args)
 
 
 if __name__ == "__main__":
