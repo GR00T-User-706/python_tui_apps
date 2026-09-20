@@ -277,8 +277,13 @@ class ExpenseTrackerTUI(App):
         self.service.close()
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
+    if argv:
+        print("Usage: expense_tracker.py tui", file=sys.stderr)
+        return 2
+
     ExpenseTrackerTUI().run()
+    return 0
 
 
 if __name__ == "__main__":
