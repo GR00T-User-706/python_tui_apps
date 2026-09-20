@@ -42,7 +42,7 @@ def main() -> int:
                 )
                 return 2
 
-            root = tg.LinearLayout(activity, orientation="vertical")
+            root = tg.LinearLayout(activity, vertical=True)
             title = tg.TextView(activity, text="Expense Tracker")
             root.add_view(title)
 
