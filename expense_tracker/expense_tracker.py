@@ -2,7 +2,7 @@
 """Expense Tracker compatibility entry point.
 
 No arguments launches the existing Textual interface.
-Subcommands: cli, tui, gui. Use --help to show command help.
+Subcommands: cli, tui, gui, widget. Use --help to show command help.
 """
 
 from __future__ import annotations
@@ -22,6 +22,7 @@ def print_help() -> None:
     print("  et                    Launch the Textual TUI")
     print("  et tui                Launch the Textual TUI")
     print("  et gui                Launch the Termux:GUI interface")
+    print("  et widget WIDGET_ID   Run the Termux:GUI home-screen widget")
     print("  et cli [COMMAND]      Run the CLI")
     print("  et --help             Show this help")
     print()
