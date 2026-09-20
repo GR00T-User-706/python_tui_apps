@@ -181,10 +181,6 @@ def run_widget(widget_id: str) -> int:
 
     finally:
         service.close()
-        try:
-            remote.delete()
-        except (UnboundLocalError, AttributeError):
-            pass
 
     return 0
 
