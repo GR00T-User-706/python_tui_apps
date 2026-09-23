@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         return gui_main(["--widget-id", args[0]])
 
     from tui.tui import main as tui_main
-    return tui_main(args)
+    return tui_main()
 
 
 if __name__ == "__main__":
