@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "file-chunker"
+version = "1.0.0"
+description = "Split files into size-limited chunks from the command line"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+chunker = "chunker.cli:main"
+
+[tool.setuptools]
+packages = ["chunker"]
