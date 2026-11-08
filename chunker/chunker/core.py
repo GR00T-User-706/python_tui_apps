@@ -41,11 +41,14 @@ def chunk_file(
     chunk_size: int,
     *,
     output_name: str = "chunk",
+    extension: str = "auto",
     delete_original: bool = False,
 ) -> list[Path]:
     """Split input_path into sequential chunk files using bounded memory."""
     if not input_path.is_file():
         raise FileNotFoundError(f"input file not found: {input_path}")
+
+    suffix = _resolve_extension(input_path, extension)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     chunks: list[Path] = []
@@ -53,7 +56,7 @@ def chunk_file(
 
     with input_path.open("rb") as source:
         while True:
-            chunk_path = output_dir / f"{output_name}_{index:06d}"
+            chunk_path = output_dir / f"{output_name}_{index:06d}{suffix}"
             written = _write_chunk(source, chunk_path, chunk_size)
             if written == 0:
                 chunk_path.unlink(missing_ok=True)
@@ -65,6 +68,16 @@ def chunk_file(
         input_path.unlink()
 
     return chunks
+
+
+def _resolve_extension(input_path: Path, extension: str) -> str:
+    if extension.lower() == "auto":
+        return input_path.suffix
+    if extension.lower() in {"none", "off"}:
+        return ""
+    if "/" in extension or "\\" in extension:
+        raise ValueError("extension must not contain a path separator")
+    return extension if extension.startswith(".") else f".{extension}"
 
 
 def _write_chunk(source: BinaryIO, destination: Path, chunk_size: int) -> int:
