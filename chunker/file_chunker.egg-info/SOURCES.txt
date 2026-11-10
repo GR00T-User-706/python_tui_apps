@@ -1,0 +1,10 @@
+pyproject.toml
+chunker/__init__.py
+chunker/cli.py
+chunker/core.py
+file_chunker.egg-info/PKG-INFO
+file_chunker.egg-info/SOURCES.txt
+file_chunker.egg-info/dependency_links.txt
+file_chunker.egg-info/entry_points.txt
+file_chunker.egg-info/top_level.txt
+tests/test_chunker.py
