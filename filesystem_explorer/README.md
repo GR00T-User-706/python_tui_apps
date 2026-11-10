@@ -1,38 +1,8 @@
 # Filesystem Explorer
+A modular two-pane Textual file manager for Termux and Linux.
 
-A modular Textual TUI filesystem explorer for Termux.
+Features: directory navigation, parent navigation, home shortcut, hidden-file toggle, refresh, metadata, and UTF-8 file preview.
 
-## Layout
+Run: `python filesystem_explorer.py [PATH]`
 
-```text
-filesystem_explorer/
-├── filesystem_explorer.py
-├── README.md
-└── filesystem/
-    ├── __init__.py
-    ├── backend/
-    │   ├── __init__.py
-    │   └── filesystem.py
-    ├── services/
-    │   ├── __init__.py
-    │   ├── executor.py
-    │   ├── metadata.py
-    │   ├── operations.py
-    │   ├── tree.py
-    │   └── viewer.py
-    └── ui/
-        ├── __init__.py
-        └── app.py
-```
-
-## Run
-
-```bash
-python filesystem_explorer.py
-```
-
-Optionally provide a starting path:
-
-```bash
-python filesystem_explorer.py ~/storage/shared
-```
+Keys: Enter=open/enter, Backspace=parent, H=home, .=hidden, R=refresh, Tab=other pane, Q=quit.

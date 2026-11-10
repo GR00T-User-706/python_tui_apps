@@ -1,0 +1,8 @@
+[project]
+name="net-scope"
+version="0.1.0"
+requires-python=">=3.11"
+dependencies=["textual>=8,<9"]
+
+[project.scripts]
+net-scope="net_scope:main"
