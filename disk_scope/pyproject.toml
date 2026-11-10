@@ -6,3 +6,6 @@ dependencies=["textual>=8,<9"]
 
 [project.scripts]
 disk-scope="disk_scope:main"
+
+[tool.setuptools]
+py-modules=["disk_scope"]

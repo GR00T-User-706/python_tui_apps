@@ -6,3 +6,6 @@ dependencies=["textual>=8,<9"]
 
 [project.scripts]
 system-observatory="system_observatory:main"
+
+[tool.setuptools]
+py-modules=["system_observatory"]

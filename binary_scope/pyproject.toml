@@ -6,3 +6,6 @@ dependencies=["textual>=8,<9"]
 
 [project.scripts]
 binary-scope="binary_scope:main"
+
+[tool.setuptools]
+py-modules=["binary_scope"]

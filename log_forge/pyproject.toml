@@ -6,3 +6,6 @@ dependencies=["textual>=8,<9"]
 
 [project.scripts]
 log-forge="log_forge:main"
+
+[tool.setuptools]
+py-modules=["log_forge"]

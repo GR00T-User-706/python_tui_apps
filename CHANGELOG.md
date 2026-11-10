@@ -1,9 +1,15 @@
 # Changelog
 
-All notable changes to this repository are documented here.
+## Unreleased
 
-## [Unreleased]
+### Added
+- Added System Observatory.
+- Added NetScope.
+- Added LogForge.
+- Added DiskScope.
+- Added TaskForge.
+- Added BinaryScope.
+- Added a Termux launcher installer for the TUI suite.
 
-### Documentation
-- Added the initial repository changelog. Existing history was not reconstructed from incomplete repository metadata.
-- Added repository-wide standards for independently scoped TUI applications, per-app packaging, shared code, and data safety.
+### Changed
+- Reworked Filesystem Explorer into a two-pane navigation and preview interface.

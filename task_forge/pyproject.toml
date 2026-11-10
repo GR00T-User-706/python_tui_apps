@@ -6,3 +6,6 @@ dependencies=["textual>=8,<9"]
 
 [project.scripts]
 task-forge="task_forge:main"
+
+[tool.setuptools]
+py-modules=["task_forge"]

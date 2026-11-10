@@ -6,3 +6,6 @@ dependencies=["textual>=8,<9"]
 
 [project.scripts]
 net-scope="net_scope:main"
+
+[tool.setuptools]
+py-modules=["net_scope"]

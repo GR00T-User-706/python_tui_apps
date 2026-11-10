@@ -6,3 +6,11 @@ dependencies=["textual>=8,<9"]
 
 [project.scripts]
 filesystem-explorer="filesystem_explorer:main"
+
+[tool.setuptools]
+package-dir={""="."}
+py-modules=["filesystem_explorer"]
+
+[tool.setuptools.packages.find]
+where=["."]
+include=["filesystem*"]
