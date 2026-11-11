@@ -73,6 +73,7 @@ class FilesystemExplorerApp(App):
         ("s", "cycle_sort", "Sort"),
         ("c", "copy_path", "Copy path"),
         ("ctrl+l", "focus_path", "Path"),
+        ("f6", "focus_path", "Path"),
         ("tab", "focus_next", "Pane"),
     ]
 
@@ -166,7 +167,12 @@ class FilesystemExplorerApp(App):
 
     def on_mount(self) -> None:
         self._set_status(self._status_text())
-        self.set_focus(self.query_one("#path-input", Input))
+        self.call_after_refresh(self._focus_path_input)
+
+    def _focus_path_input(self) -> None:
+        path_input = self.query_one("#path-input", Input)
+        self.set_focus(path_input)
+        path_input.cursor_position = len(path_input.value)
 
     def on_tree_node_expanded(self, event: Tree.NodeExpanded) -> None:
         if not event.node.children:
@@ -253,6 +259,7 @@ class FilesystemExplorerApp(App):
 
     def _recompose(self) -> None:
         self.refresh(recompose=True)
+        self.call_after_refresh(self._focus_path_input)
 
     def _status_text(self) -> str:
         hidden = "hidden:on" if self.show_hidden else "hidden:off"
@@ -339,7 +346,7 @@ class FilesystemExplorerApp(App):
     def action_focus_path(self) -> None:
         path_input = self.query_one("#path-input", Input)
         self.set_focus(path_input)
-        path_input.select_all()
+        path_input.cursor_position = len(path_input.value)
 
     def action_refresh(self) -> None:
         self._recompose()
