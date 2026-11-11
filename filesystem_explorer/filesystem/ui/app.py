@@ -68,6 +68,7 @@ class FilesystemExplorerApp(App):
         (".", "toggle_hidden", "Hidden"),
         ("s", "cycle_sort", "Sort"),
         ("c", "copy_path", "Copy path"),
+        ("ctrl+l", "focus_path", "Path"),
         ("tab", "focus_next", "Pane"),
     ]
 
@@ -159,6 +160,7 @@ class FilesystemExplorerApp(App):
 
     def on_mount(self) -> None:
         self._set_status(self._status_text())
+        self.query_one("#path-input", Input).focus()
 
     def on_tree_node_expanded(self, event: Tree.NodeExpanded) -> None:
         if not event.node.children:
@@ -301,6 +303,11 @@ class FilesystemExplorerApp(App):
                 pass
 
         self._set_status("Clipboard unavailable; path: " + str(path))
+
+    def action_focus_path(self) -> None:
+        path_input = self.query_one("#path-input", Input)
+        path_input.focus()
+        path_input.cursor_position = len(path_input.value)
 
     def action_refresh(self) -> None:
         self._recompose()
