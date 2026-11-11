@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+- Fixed path-input focus so the path field is immediately usable.
+- Added explicit path-field selection and Ctrl+L refocus behavior.
+- Prevented parent/root navigation from entering inaccessible directories.
+- Preserved the last accessible directory when Android filesystem permissions block traversal.
+
 ## Unreleased
 - Supercharged the explorer UI with a direct path bar, live status bar, and richer entry details.
 - Added filesystem-root navigation.
