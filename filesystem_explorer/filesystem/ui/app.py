@@ -16,6 +16,7 @@ from filesystem.services.viewer import FileViewer
 
 class FilesystemExplorerApp(App):
     TITLE = "Filesystem Explorer"
+    AUTO_FOCUS = "#path-input"
     CSS = """
     #toolbar {
         height: 3;
@@ -24,6 +25,9 @@ class FilesystemExplorerApp(App):
     }
     #path-input {
         width: 1fr;
+    }
+    #path-input:focus {
+        border: tall $accent;
     }
     #main {
         height: 1fr;
@@ -91,6 +95,8 @@ class FilesystemExplorerApp(App):
                 value=str(self.current_path),
                 placeholder="Path: type a directory or file and press Enter",
                 id="path-input",
+                can_focus=True,
+                select_on_focus=True,
             )
         with Horizontal(id="main"):
             with Vertical(id="browser"):
@@ -160,7 +166,7 @@ class FilesystemExplorerApp(App):
 
     def on_mount(self) -> None:
         self._set_status(self._status_text())
-        self.query_one("#path-input", Input).focus()
+        self.set_focus(self.query_one("#path-input", Input))
 
     def on_tree_node_expanded(self, event: Tree.NodeExpanded) -> None:
         if not event.node.children:
@@ -178,11 +184,10 @@ class FilesystemExplorerApp(App):
 
         target = Path(raw).expanduser()
 
-        if not target.exists():
-            self._set_status(f"Path does not exist: {target}")
-            return
-
         if target.is_dir():
+            if not self._directory_accessible(target):
+                self._set_status(f"Directory is not accessible: {target}")
+                return
             self.current_path = target.resolve()
             self.selected_path = None
             self._recompose()
@@ -229,6 +234,16 @@ class FilesystemExplorerApp(App):
                 "Use the path bar for direct jumps."
             )
 
+    @staticmethod
+    def _directory_accessible(path: Path) -> bool:
+        try:
+            if not path.is_dir():
+                return False
+            with os.scandir(path):
+                return True
+        except OSError:
+            return False
+
     def _selected_path(self) -> Path | None:
         tree = self.query_one("#filesystem-tree", Tree)
         node = tree.cursor_node
@@ -260,18 +275,35 @@ class FilesystemExplorerApp(App):
 
     def action_parent(self) -> None:
         parent = self.current_path.parent
-        if parent != self.current_path:
-            self.current_path = parent
-            self.selected_path = None
-            self._recompose()
+        if parent == self.current_path:
+            self._set_status(f"Already at filesystem root: {self.current_path}")
+            return
+
+        if not self._directory_accessible(parent):
+            self._set_status(
+                f"Parent is not accessible: {parent} | staying at {self.current_path}"
+            )
+            return
+
+        self.current_path = parent
+        self.selected_path = None
+        self._recompose()
 
     def action_home(self) -> None:
-        self.current_path = Path.home().resolve()
+        home = Path.home().resolve()
+        if not self._directory_accessible(home):
+            self._set_status(f"Home is not accessible: {home}")
+            return
+        self.current_path = home
         self.selected_path = None
         self._recompose()
 
     def action_root(self) -> None:
-        self.current_path = Path(self.current_path.anchor or "/")
+        root = Path(self.current_path.anchor or "/")
+        if not self._directory_accessible(root):
+            self._set_status(f"Filesystem root is not accessible: {root}")
+            return
+        self.current_path = root
         self.selected_path = None
         self._recompose()
 
@@ -306,8 +338,8 @@ class FilesystemExplorerApp(App):
 
     def action_focus_path(self) -> None:
         path_input = self.query_one("#path-input", Input)
-        path_input.focus()
-        path_input.cursor_position = len(path_input.value)
+        self.set_focus(path_input)
+        path_input.select_all()
 
     def action_refresh(self) -> None:
         self._recompose()
