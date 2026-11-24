@@ -6,6 +6,36 @@
 - Preserve existing checkout data during the first-launch data-directory transition.
 
 
+## [0.3.0]
+
+### Features
+
+- package all suite applications (ede6f9ca)
+- added a tree view for filesystem explorer (bfc0c18f)
+- supercharge filesystem explorer UI (d00793ed)
+- expand modular TUI suite (70e26099)
+
+### Fixes
+
+- resolved a conflict during merge (45acc243)
+- updated the no-tracking list (2f0264af)
+- reliably focus filesystem explorer path input (063e4656)
+- make path input usable and protect parent navigation (422d41f6)
+- focus filesystem explorer path input (db38325d)
+- rebuild filesystem explorer tree safely (013c6408)
+
+### Documentation
+
+- record filesystem explorer 0.2.1 changes (031b7c4c)
+- document filesystem explorer upgrades (d1d3b498)
+- document filesystem explorer upgrades (8b1abff0)
+- define TUI catalog and packaging roadmap (cae2c8f1)
+
+### Maintenance
+
+- bump filesystem explorer to 0.2.1 (5643db43)
+
+
 ## [0.2.0]
 
 ### Features
