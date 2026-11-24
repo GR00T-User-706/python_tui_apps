@@ -1,3 +1,92 @@
+
+## [0.2.0]
+
+### Features
+
+- added a chunker (bebd5ebc)
+- preserve or select chunk file extensions (57ca9c91)
+- add simple streaming file chunker (543b0a6f)
+
+### Maintenance
+
+- uhm im not sure there was some old stuff then i in8tiated semver-forge semantic verwion control system (f75d8491)
+
+
+n.n.n / 2026-11-24
+==================
+
+  * feat: added a chunker
+  * feat: preserve or select chunk file extensions
+  * feat: add simple streaming file chunker
+  * chore: uhm im not sure there was some old stuff then i in8tiated semver-forge semantic verwion control system
+  * chore(init): initialize SemVer Forge project configuration
+  * docs: link repository standards
+  * docs: add repository agent guidance
+  * docs: add repository changelog
+  * docs: define project-specific standards
+  * Fix expense tracker TUI dispatch
+  * docs(work_pay_tracker): add application agent rules
+  * docs(time_punch): add application agent rules
+  * docs(termux-api-explorer): add application agent rules
+  * docs(filesystem_explorer): add application agent rules
+  * docs(expense_tracker): add application agent rules
+  * docs(cdet): add application agent rules
+  * docs(FieldLog): add application agent rules
+  * docs: strengthen agent operating rules
+  * Fix widget shutdown cleanup
+  * Fix TUI entry point argument handling
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * Unify Expense Tracker CLI help identity
+  * Unify Expense Tracker entry point and interface dispatch
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * Add Expense Tracker widget entry point
+  * Build functional Termux GUI and widget frontend
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * Fix Termux GUI view hierarchy and event API
+  * Add top-level Expense Tracker help
+  * Fix Termux GUI LinearLayout constructor
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * Fix malformed future import in service backend
+  * Fix malformed future import in database backend
+  * moved expense_tracker.py original file to archivez folder located at repo root
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * docs(expense-tracker): document gui adapter
+  * docs(expense-tracker): document modular architecture
+  * refactor(expense-tracker): make entry point dispatch interfaces
+  * feat(expense-tracker): add termux gui adapter
+  * feat(expense-tracker): add shared backend cli interface
+  * refactor(expense-tracker): move textual interface to tui module
+  * refactor(expense-tracker): add application package
+  * refactor(expense-tracker): add gui package
+  * refactor(expense-tracker): add tui package
+  * refactor(expense-tracker): add cli package
+  * refactor(expense-tracker): extract shared service layer
+  * refactor(expense-tracker): extract sqlite persistence
+  * refactor(expense-tracker): add transaction models
+  * refactor(expense-tracker): centralize application paths
+  * refactor(expense-tracker): add backend package
+  * reorganized and backed up files in a zip
+  * added common logging module for all tui apps to use, added a fs explorer for ternux
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * adding gitignore updates
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * updates
+  * updating gitignore and databases
+  * updates to time puch app
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * Record Time Punch architecture baseline
+  * Add canonical Time Punch authority model
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  * Add repository agent operating rules
+  * updating employee enrollment
+  * possibly introducing some broken ass code idk updates soon to come
+  * added time_punch_package
+  * adding more tui apps and updates as they improve
+  * added new tui, updated new tui
+  * Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps
+  *  added two tui apps
+  * Update README.md
+  * Initial commit
 # Changelog
 
 ## [Unreleased]
