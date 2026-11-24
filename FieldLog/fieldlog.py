@@ -28,7 +28,7 @@ Runtime data (default):
 ├── backups/
 └── exports/
 
-Set FIELDLOG_DATA_DIR to use a different writable data directory.
+Set FIELDLOG_DATA_DIR to use a different writable data directory. Set FIELDLOG_LEGACY_DATA_DIR to select a one-time migration source.
 
 Dependency:
     textual
@@ -69,7 +69,10 @@ VERSION = "1.0.0"
 
 # User data belongs outside the application installation directory.
 # FIELDLOG_DATA_DIR can override the default; otherwise honor XDG_DATA_HOME.
-LEGACY_DATA_DIR = Path(__file__).resolve().parent / "data"
+LEGACY_DATA_DIR = Path(
+    os.environ.get("FIELDLOG_LEGACY_DATA_DIR")
+    or Path(__file__).resolve().parent / "data"
+).expanduser()
 _DEFAULT_DATA_HOME = Path(
     os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")
 ).expanduser()
