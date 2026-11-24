@@ -1,0 +1,100 @@
+control:
+  Package: termux-tui-suite
+  Version: 0.0.0
+  Architecture: all
+  Maintainer: GR00T-User-706
+  Depends: python
+  Description: |-
+    Unified Termux package for the Python TUI application suite
+     Installs all suite applications as distinct commands.
+     The Version field is overridden from the repository root VERSION by
+     install_launchers.sh; /VERSION is the authoritative suite version.
+
+installation_prefix: /data/data/com.termux/files/usr
+
+data_files:
+  bin/fieldlog:
+    source: packaging/bin/fieldlog
+    perm: '755'
+  bin/binary-scope:
+    source: packaging/bin/binary-scope
+    perm: '755'
+  bin/cdet:
+    source: packaging/bin/cdet
+    perm: '755'
+  bin/chunker:
+    source: packaging/bin/chunker
+    perm: '755'
+  bin/disk-scope:
+    source: packaging/bin/disk-scope
+    perm: '755'
+  bin/expense-tracker:
+    source: packaging/bin/expense-tracker
+    perm: '755'
+  bin/filesystem-explorer:
+    source: packaging/bin/filesystem-explorer
+    perm: '755'
+  bin/log-forge:
+    source: packaging/bin/log-forge
+    perm: '755'
+  bin/net-scope:
+    source: packaging/bin/net-scope
+    perm: '755'
+  bin/system-observatory:
+    source: packaging/bin/system-observatory
+    perm: '755'
+  bin/task-forge:
+    source: packaging/bin/task-forge
+    perm: '755'
+  bin/termux-api-explorer:
+    source: packaging/bin/termux-api-explorer
+    perm: '755'
+  bin/time-punch:
+    source: packaging/bin/time-punch
+    perm: '755'
+  bin/work-pay-tracker:
+    source: packaging/bin/work-pay-tracker
+    perm: '755'
+
+  share/termux-tui-suite/FieldLog:
+    source: ../FieldLog
+    source_recurse: true
+  share/termux-tui-suite/binary_scope:
+    source: ../binary_scope
+    source_recurse: true
+  share/termux-tui-suite/cdet:
+    source: ../cdet
+    source_recurse: true
+  share/termux-tui-suite/chunker:
+    source: ../chunker
+    source_recurse: true
+  share/termux-tui-suite/disk_scope:
+    source: ../disk_scope
+    source_recurse: true
+  share/termux-tui-suite/expense_tracker:
+    source: ../expense_tracker
+    source_recurse: true
+  share/termux-tui-suite/filesystem_explorer:
+    source: ../filesystem_explorer
+    source_recurse: true
+  share/termux-tui-suite/log_forge:
+    source: ../log_forge
+    source_recurse: true
+  share/termux-tui-suite/net_scope:
+    source: ../net_scope
+    source_recurse: true
+  share/termux-tui-suite/system_observatory:
+    source: ../system_observatory
+    source_recurse: true
+  share/termux-tui-suite/task_forge:
+    source: ../task_forge
+    source_recurse: true
+  share/termux-tui-suite/termux-api-explorer:
+    source: ../termux-api-explorer
+    source_recurse: true
+  share/termux-tui-suite/time_punch:
+    source: ../time_punch
+    source_recurse: true
+  share/termux-tui-suite/work_pay_tracker:
+    source: ../work_pay_tracker
+    source_recurse: true

@@ -1,0 +1,4 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+SUITE_ROOT="$PREFIX/share/termux-tui-suite/termux-api-explorer"
+exec env PYTHONPATH="$SUITE_ROOT${PYTHONPATH:+:$PYTHONPATH}" python "$SUITE_ROOT/main.py" "$@"

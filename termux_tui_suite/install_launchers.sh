@@ -1,14 +1,49 @@
 #!/data/data/com.termux/files/usr/bin/bash
-set -e
-ROOT="/data/data/com.termux/files/home/storage/shared/Github/GR00T-User-706/python_tui_apps"
-PREFIX_BIN="$PREFIX/bin"
-mkdir -p "$PREFIX_BIN"
-make_launcher(){ local name="$1" script="$2"; printf '%s\n' '#!/data/data/com.termux/files/usr/bin/bash' "exec python \"$ROOT/$script\" \"\$@\"" > "$PREFIX_BIN/$name"; chmod +x "$PREFIX_BIN/$name"; }
-make_launcher filesystem-explorer filesystem_explorer/filesystem_explorer.py
-make_launcher system-observatory system_observatory/system_observatory.py
-make_launcher net-scope net_scope/net_scope.py
-make_launcher log-forge log_forge/log_forge.py
-make_launcher disk-scope disk_scope/disk_scope.py
-make_launcher task-forge task_forge/task_forge.py
-make_launcher binary-scope binary_scope/binary_scope.py
-printf 'Installed TUI launchers in %s\n' "$PREFIX_BIN"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+VERSION_FILE="$REPO_ROOT/VERSION"
+MANIFEST="$SCRIPT_DIR/termux-package.yaml"
+PACKAGE_BUILDER="$REPO_ROOT/termux-create-package"
+DEB_DIR="$SCRIPT_DIR/dist"
+
+if [[ ! -f "$VERSION_FILE" ]]; then
+    printf 'error: VERSION file not found: %s\n' "$VERSION_FILE" >&2
+    exit 1
+fi
+
+if [[ ! -x "$PACKAGE_BUILDER" ]]; then
+    printf 'error: termux-create-package not found or not executable: %s\n' "$PACKAGE_BUILDER" >&2
+    exit 1
+fi
+
+VERSION="$(tr -d '[:space:]' < "$VERSION_FILE")"
+
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+    printf 'error: invalid repository version: %s\n' "$VERSION" >&2
+    exit 1
+fi
+
+mkdir -p "$DEB_DIR"
+
+printf 'Building termux-tui-suite version %s\n' "$VERSION"
+
+cd "$SCRIPT_DIR"
+
+python "$PACKAGE_BUILDER" \
+    --pkg-version "$VERSION" \
+    --deb-dir "$DEB_DIR" \
+    "$MANIFEST"
+
+PACKAGE="$DEB_DIR/termux-tui-suite_${VERSION}_all.deb"
+
+if [[ ! -f "$PACKAGE" ]]; then
+    printf 'error: expected package was not created: %s\n' "$PACKAGE" >&2
+    exit 1
+fi
+
+printf 'Installing %s\n' "$PACKAGE"
+apt install -y "$PACKAGE"
+
+printf 'Installed termux-tui-suite %s\n' "$VERSION"
