@@ -16,14 +16,19 @@ Designed for:
     - Linux
     - Offline use
 
-Project layout:
+Application source:
 
 FieldLog/
-├── fieldlog.py
-└── data/
-    ├── incident_log.json
-    ├── backups/
-    └── exports/
+└── fieldlog.py
+
+Runtime data (default):
+
+~/.local/share/fieldlog/
+├── incident_log.json
+├── backups/
+└── exports/
+
+Set FIELDLOG_DATA_DIR to use a different writable data directory.
 
 Dependency:
     textual
@@ -135,6 +140,7 @@ class Database:
 
         if not DATA_DIR.exists():
             if LEGACY_DATA_DIR.is_dir() and LEGACY_DATA_DIR != DATA_DIR:
+                DATA_DIR.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copytree(LEGACY_DATA_DIR, DATA_DIR)
             else:
                 DATA_DIR.mkdir(parents=True, exist_ok=True)
