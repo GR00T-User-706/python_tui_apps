@@ -4,3 +4,7 @@ FieldLog/data/backups/*
 
 zip.archives/*
 python_tui_apps/work_pay_tracker/data/
+*.egg-info/
+*/*.egg-info/
+*/*/data/
+
