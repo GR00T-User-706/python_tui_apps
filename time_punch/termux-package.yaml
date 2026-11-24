@@ -1,6 +1,6 @@
 control:
   Package: time-punch
-  Version: 0.1.0
+  Version: 0.2.0
   Architecture: all
   Maintainer: GR00T-User-706
   Depends: python
@@ -14,7 +14,7 @@ installation_prefix: /data/data/com.termux/files/usr
 data_files:
   bin/time-punch:
     source: packaging/time-punch
-    perm: "755"
+    perm: '755'
 
   lib/python3.14/site-packages/time_punch/__init__.py:
     source: time_punch/__init__.py

@@ -10,7 +10,7 @@ source = { type = "text", file = "VERSION" }
 
 [git]
 tag_prefix = "v"
-baseline = "32fcd5708b46875fc7521b0c8a8df4358dd48a00"
+baseline = "063e46561c03ad2f76f0eadf97a38348ba7e1110"
 require_clean = true
 unknown_commit = "ignore"
 merge_commits = "ignore"
@@ -27,5 +27,5 @@ perf = "patch"
 revert = "patch"
 
 [sync]
-targets = [{ type = "toml", file = "time_punch/pyproject.toml", key = "project.version" }, { type = "yaml", file = "time_punch/termux-package.yaml", key = "control.Version" }]
+targets = [{ type = "toml", file = "time_punch/pyproject.toml", key = "project.version" }, { type = "yaml", file = "time_punch/termux-package.yaml", key = "control.Version" }, { type = "toml", file = "binary_scope/pyproject.toml", key = "project.version" }, { type = "toml", file = "chunker/pyproject.toml", key = "project.version" }, { type = "toml", file = "disk_scope/pyproject.toml", key = "project.version" }, { type = "toml", file = "filesystem_explorer/pyproject.toml", key = "project.version" }, { type = "toml", file = "log_forge/pyproject.toml", key = "project.version" }, { type = "toml", file = "net_scope/pyproject.toml", key = "project.version" }, { type = "toml", file = "system_observatory/pyproject.toml", key = "project.version" }, { type = "toml", file = "task_forge/pyproject.toml", key = "project.version" }]
 

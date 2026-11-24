@@ -1,5 +1,118 @@
 # Changelog
 
+## [Unreleased]
+
+### Features
+
+- add termux gui adapter (97e1b1dd)
+- add shared backend cli interface (5c8390ac)
+
+### Documentation
+
+- link repository standards (93735ed5)
+- add repository agent guidance (f912ebfe)
+- add repository changelog (c11eebaa)
+- define project-specific standards (28e685fb)
+- add application agent rules (12121352)
+- add application agent rules (87e57fd2)
+- add application agent rules (63e7100c)
+- add application agent rules (0972a4ac)
+- add application agent rules (f818515f)
+- add application agent rules (5acc68f8)
+- add application agent rules (0e0d1eb1)
+- strengthen agent operating rules (f301edd8)
+- document gui adapter (817455b8)
+- document modular architecture (068ce70b)
+
+### Maintenance
+
+- initialize SemVer Forge project configuration (32fcd570)
+- make entry point dispatch interfaces (b819acff)
+- move textual interface to tui module (a244fcae)
+- add application package (0ec4c9b3)
+- add gui package (b8587b8a)
+- add tui package (bace5bb3)
+- add cli package (c10ff0f8)
+- extract shared service layer (10292375)
+- extract sqlite persistence (8fdd7114)
+- add transaction models (8ecb8ce6)
+- centralize application paths (a42a7fa5)
+- add backend package (58497adf)
+
+### Other Changes
+
+- Fix expense tracker TUI dispatch (9a10a945)
+- Fix widget shutdown cleanup (e5e949b7)
+- Fix TUI entry point argument handling (f9a97326)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (55624d97)
+- Unify Expense Tracker CLI help identity (43482982)
+- Unify Expense Tracker entry point and interface dispatch (74a60d79)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (43fa879b)
+- Add Expense Tracker widget entry point (557733bc)
+- Build functional Termux GUI and widget frontend (b29705bd)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (9e522a94)
+- Fix Termux GUI view hierarchy and event API (4522018f)
+- Add top-level Expense Tracker help (d32cb323)
+- Fix Termux GUI LinearLayout constructor (379f0af2)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (560b1773)
+- Fix malformed future import in service backend (67f89ca7)
+- Fix malformed future import in database backend (fc231042)
+- moved expense_tracker.py original file to archivez folder located at repo root (348c663f)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (412d4d47)
+- reorganized and backed up files in a zip (1227b80d)
+- added common logging module for all tui apps to use, added a fs explorer for ternux (93d28e6e)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (d3549b2c)
+- adding gitignore updates (db6382e1)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (50aa4da7)
+- updates (5845cb15)
+- updating gitignore and databases (bac5df9d)
+- updates to time puch app (33b05bef)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (5ba436bd)
+- Record Time Punch architecture baseline (ff30db53)
+- Add canonical Time Punch authority model (dd62981a)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (df8e9ec9)
+- Add repository agent operating rules (f4babd38)
+- updating employee enrollment (616f3ccd)
+- possibly introducing some broken ass code idk updates soon to come (63d18016)
+- added time_punch_package (97306a25)
+- adding more tui apps and updates as they improve (ccd58633)
+- added new tui, updated new tui (74fb98e1)
+- Merge branch 'main' of github.com:GR00T-User-706/python_tui_apps (38228280)
+- added two tui apps (5d302ef3)
+- Update README.md (1794d5da)
+- Initial commit (a024b684)
+
+
+## [0.2.0]
+
+### Features
+
+- supercharge filesystem explorer UI (d00793ed)
+- expand modular TUI suite (70e26099)
+- added a chunker (bebd5ebc)
+- preserve or select chunk file extensions (57ca9c91)
+- add simple streaming file chunker (543b0a6f)
+
+### Fixes
+
+- reliably focus filesystem explorer path input (063e4656)
+- make path input usable and protect parent navigation (422d41f6)
+- focus filesystem explorer path input (db38325d)
+- rebuild filesystem explorer tree safely (013c6408)
+
+### Documentation
+
+- record filesystem explorer 0.2.1 changes (031b7c4c)
+- document filesystem explorer upgrades (d1d3b498)
+- document filesystem explorer upgrades (8b1abff0)
+- define TUI catalog and packaging roadmap (cae2c8f1)
+
+### Maintenance
+
+- bump filesystem explorer to 0.2.1 (5643db43)
+- uhm im not sure there was some old stuff then i in8tiated semver-forge semantic verwion control system (f75d8491)
+
+
 ## Unreleased
 
 ### Added
