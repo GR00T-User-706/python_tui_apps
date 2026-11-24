@@ -56,9 +56,9 @@ data_files:
     source: packaging/bin/work-pay-tracker
     perm: '755'
 
-  share/termux-tui-suite/FieldLog:
-    source: ../FieldLog
-    source_recurse: true
+  share/termux-tui-suite/FieldLog/fieldlog.py:
+    source: ../FieldLog/fieldlog.py
+    perm: '644'
   share/termux-tui-suite/binary_scope:
     source: ../binary_scope
     source_recurse: true

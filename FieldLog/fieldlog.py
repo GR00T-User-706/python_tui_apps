@@ -32,6 +32,7 @@ Dependency:
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -61,14 +62,15 @@ from textual.widgets import (
 APP_NAME = "FieldLog"
 VERSION = "1.0.0"
 
-# The entire application lives inside this directory.
-PROJECT_ROOT = Path(
-    "/data/data/com.termux/files/home/"
-    "storage/shared/Github/GR00T-User-706/"
-    "python_tui_apps/FieldLog"
-)
-
-DATA_DIR = PROJECT_ROOT / "data"
+# User data belongs outside the application installation directory.
+# FIELDLOG_DATA_DIR can override the default; otherwise honor XDG_DATA_HOME.
+LEGACY_DATA_DIR = Path(__file__).resolve().parent / "data"
+_DEFAULT_DATA_HOME = Path(
+    os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")
+).expanduser()
+DATA_DIR = Path(
+    os.environ.get("FIELDLOG_DATA_DIR") or _DEFAULT_DATA_HOME / "fieldlog"
+).expanduser()
 DATA_FILE = DATA_DIR / "incident_log.json"
 BACKUP_DIR = DATA_DIR / "backups"
 EXPORT_DIR = DATA_DIR / "exports"
@@ -129,17 +131,13 @@ class Database:
 
     @staticmethod
     def ensure_directories() -> None:
-        """Create the project data directories if necessary."""
+        """Create user data directories and preserve an existing checkout database."""
 
-        PROJECT_ROOT.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-
-        DATA_DIR.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
+        if not DATA_DIR.exists():
+            if LEGACY_DATA_DIR.is_dir() and LEGACY_DATA_DIR != DATA_DIR:
+                shutil.copytree(LEGACY_DATA_DIR, DATA_DIR)
+            else:
+                DATA_DIR.mkdir(parents=True, exist_ok=True)
 
         BACKUP_DIR.mkdir(
             parents=True,

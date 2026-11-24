@@ -1,3 +1,10 @@
+## [Unreleased]
+
+### Fixed
+
+- Make FieldLog data storage portable and keep writable user data outside the package installation.
+- Preserve existing checkout data during the first-launch data-directory transition.
+
 
 ## [0.2.0]
 
