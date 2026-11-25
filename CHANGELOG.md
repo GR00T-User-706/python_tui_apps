@@ -2,6 +2,8 @@
 
 ### Fixed
 
+- Fix `termux-create-package` failing with `UnboundLocalError` when `--deb-dir` is supplied.
+
 - Make FieldLog data storage portable and keep writable user data outside the package installation.
 - Preserve existing checkout data during the first-launch data-directory transition.
 
