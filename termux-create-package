@@ -3839,6 +3839,12 @@ must end with '/usr' and must only contain characters in the range 'a-zA-Z0-9_./
 
 
 
+    # Initialize resolved paths from CLI parameters before applying manifest defaults.
+    # These locals must exist even when the corresponding CONFIG value is set.
+    files_dir = CONFIG.files_dir or ""
+    control_files_dir = CONFIG.control_files_dir or ""
+    deb_dir = CONFIG.deb_dir or ""
+
     # If files_dir not passed as parameter or is empty
     if not CONFIG.files_dir:
         # If "files_dir" field exists in the manifest, then use that as files_dir
