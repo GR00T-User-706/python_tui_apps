@@ -1,5 +1,28 @@
 ## [Unreleased]
 
+## [0.4.1]
+
+### Fixes
+
+- initialize output path locals (608305f5)
+
+### Documentation
+
+- record package builder fix (31596911)
+
+
+## [0.4.0]
+
+### Features
+
+- allow explicit legacy data migration source (59af6c89)
+
+### Fixes
+
+- handle first-run data migration paths (eb5819f4)
+- use portable per-user data storage (a4b6e7ae)
+
+
 ### Fixed
 
 - Fix `termux-create-package` failing with `UnboundLocalError` when `--deb-dir` is supplied.

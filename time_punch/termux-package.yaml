@@ -1,6 +1,6 @@
 control:
   Package: time-punch
-  Version: 0.3.0
+  Version: 0.4.1
   Architecture: all
   Maintainer: GR00T-User-706
   Depends: python
