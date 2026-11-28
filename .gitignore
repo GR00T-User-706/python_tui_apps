@@ -7,5 +7,8 @@ python_tui_apps/work_pay_tracker/data/
 *.egg-info/
 */*.egg-info/
 */*/data/
+
 termux_tui_suite/dist/*
 
+
+expense_tracker/data/finance.db

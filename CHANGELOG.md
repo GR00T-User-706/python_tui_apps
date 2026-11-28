@@ -151,6 +151,24 @@ n.n.n / 2026-11-24
   * Initial commit
 # Changelog
 
+## [0.4.0]
+
+### Features
+
+- still testing for proforge intigrstion of svf and pkgf (39d8abd4)
+
+
+## [0.3.0]
+
+### Features
+
+- added a tree view for filesystem explorer (bfc0c18f)
+
+### Fixes
+
+- updated the no-tracking list (2f0264af)
+
+
 ## [Unreleased]
 
 ### Features
