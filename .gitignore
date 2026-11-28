@@ -7,4 +7,4 @@ python_tui_apps/work_pay_tracker/data/
 *.egg-info/
 */*.egg-info/
 */*/data/
-
+expense_tracker/data/finance.db
