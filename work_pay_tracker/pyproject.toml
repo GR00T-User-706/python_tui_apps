@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name="work_pay_tracker"
+version="0.2.0"
+requires-python=">=3.11"
+dependencies=["textual>=8,<9"]
+
+[pronect.scripts]
+wpt = "work_pay_tracker:main"
+
+[tools.setuptools]
+packages = ["work-pay-tracker"]
