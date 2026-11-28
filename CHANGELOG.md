@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0]
+
+### Features
+
+- still testing for proforge intigrstion of svf and pkgf (39d8abd4)
+
+
 ## [0.3.0]
 
 ### Features
