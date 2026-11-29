@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+## [0.5.0]
+
+### Features
+
+- still testing for proforge intigrstion of svf and pkgf (39d8abd4)
+
+### Fixes
+
+- figuring something out (1e2aa9a0)
+
+
 ## [0.4.1]
 
 ### Fixes

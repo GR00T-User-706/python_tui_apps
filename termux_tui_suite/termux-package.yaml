@@ -1,6 +1,6 @@
 control:
   Package: termux-tui-suite
-  Version: 0.0.0
+  Version: 0.5.0
   Architecture: all
   Maintainer: GR00T-User-706
   Depends: python

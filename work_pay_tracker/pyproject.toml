@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name="work_pay_tracker"
-version="0.2.0"
+version="0.5.0"
 requires-python=">=3.11"
 dependencies=["textual>=8,<9"]
 
